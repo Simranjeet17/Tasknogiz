@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav"
+    app:startDestination="@id/firstFragment">
+
+    <fragment
+        android:id="@+id/firstFragment"
+        android:name="com.pearl.myapplication.ui.FirstFragment"
+        android:label="fragment_first"
+        tools:layout="@layout/fragment_first" >
+        <action
+            android:id="@+id/action_firstFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="com.pearl.myapplication.ui.DetailsFragment"
+        android:label="fragment_details"
+        tools:layout="@layout/fragment_second" >
+        <action
+            android:id="@+id/action_detailsFragment_to_firstFragment2"
+            app:destination="@id/firstFragment" />
+        <argument
+            android:name="selectedUser"
+            app:argType="com.pearl.myapplication.model.UserItemItem" />
+    </fragment>
+
+</navigation>
